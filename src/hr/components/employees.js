@@ -18,9 +18,11 @@ import {
 } from '../auth.js';
 import { escapeHtml, formatCLP, formatDate } from '../utils.js';
 import {
+  attachExampleData,
   card,
   confirmAction,
   errorsSummary,
+  exampleButton,
   field,
   formValues,
   pageHeader,
@@ -202,6 +204,7 @@ export function render(container, ctx) {
                   ${field({ label: 'Direccion', name: 'direccion' })}
                   <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Guardar colaborador</button>
+                    ${exampleButton()}
                     <button type="reset" class="btn btn-ghost">Limpiar</button>
                   </div>
                 </form>
@@ -308,6 +311,17 @@ export function render(container, ctx) {
 
   if (canEdit) {
     const form = container.querySelector('#employee-form');
+    attachExampleData(form, {
+      nombres: 'Colaborador',
+      apellidos: 'Ejemplo',
+      correo_electronico: 'colaborador.ejemplo@empresa.cl',
+      fecha_contratacion: '2026-11-16',
+      estado_laboral: 'Activo',
+      departamento_id: departments[0]?.departamento_id,
+      cargo_id: positions[0]?.cargo_id,
+      telefono: '+56 9 1234 5678',
+      direccion: 'Direccion de ejemplo'
+    });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const values = formValues(form);

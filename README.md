@@ -25,8 +25,10 @@ Prototipo web interactivo del módulo de **Recursos Humanos y Planilla**, constr
 - Períodos, conceptos y liquidaciones de nómina con desglose de haberes y deducciones.
 - Catálogo de beneficios e inscripción de colaboradores.
 - Evaluaciones periódicas de desempeño con calificación objetiva.
-- Control de acceso basado en roles (RBAC) y auditoría de acciones sensibles.
+- Control de acceso basado en roles (RBAC), pantalla de usuarios y roles y auditoría de acciones sensibles.
+- Consulta de auditoría para revisar cambios de salario, banco, roles, beneficios y nómina.
 - Panel con indicadores de dotación, ausentismo y costo de nómina.
+- Botones **Cargar ejemplo** en los formularios principales para probar campos sin inventar datos.
 
 ## Stack tecnológico
 
@@ -148,7 +150,7 @@ npm run dev
 
 La aplicación se abre en la URL local que entrega Vite (por defecto `http://localhost:5173`). Desde la pantalla de ingreso se elige uno de los cuatro perfiles demo.
 
-> **Estado**: MVP funcional. La aplicación incluye navegación, datos semilla, persistencia local, control de acceso por roles, auditoría y pruebas automatizadas. Las especificaciones del módulo base `001` se conservan sin modificaciones.
+> **Estado**: MVP funcional. La aplicación incluye navegación, datos semilla, persistencia local, control de acceso por roles, auditoría y pruebas automatizadas. La entrega incorpora la pantalla de usuarios y roles, la consulta de auditoría y el manejo de beneficios con inscripciones históricas según el feedback del 16/11. Las especificaciones del módulo base `001` se conservan sin modificaciones.
 
 ## Pruebas
 
@@ -156,7 +158,7 @@ La aplicación se abre en la URL local que entrega Vite (por defecto `http://loc
 npm test
 ```
 
-La suite considera pruebas unitarias de reglas de negocio y pruebas de integración de los flujos de cada historia de usuario. Al cierre de esta entrega se ejecutan **63 pruebas** sobre 15 archivos.
+La suite considera pruebas unitarias de reglas de negocio y pruebas de integración de los flujos de cada historia de usuario, incluida una prueba de rendimiento con 500 empleados y 500 registros de asistencia. Al cierre de esta entrega se ejecutan **71 pruebas** sobre 18 archivos. Los tests del módulo base `001` se conservan en el repositorio pero no forman parte de esta configuración de Vitest.
 
 ```bash
 npm run build
@@ -178,8 +180,10 @@ El flujo sugerido para la demo está en [`specs/002-rrhh-planilla/quickstart.md`
 | Plan de implementación | Completado |
 | Tareas técnicas | Completado |
 | Implementación del MVP | Completado |
-| Pruebas automatizadas | Completado (63 pruebas) |
-| Demo integrada | Completado |
+| Pruebas automatizadas | Completado (71 pruebas) |
+| Pantalla de usuarios y roles | Completado |
+| Consulta de auditoría | Completado |
+| Demo integrada | Pendiente del ensayo final |
 
 ## Documentación
 

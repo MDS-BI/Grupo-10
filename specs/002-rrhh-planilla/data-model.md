@@ -270,6 +270,7 @@ Las 14 entidades se integran con el resto del ERP mediante 3 familias de enlaces
 | HU9 — Horas extras | `REGISTROS_ASISTENCIA`, `CONCEPTOS_NOMINA`, `DETALLES_LIQUIDACION` | Validación de horas extras antes de nómina. |
 | HU10 — Beneficios | `BENEFICIOS`, `BENEFICIOS_EMPLEADO`, `EMPLEADOS` | Catálogo e inscripción de beneficios. |
 | HU11 — Evaluaciones | `EVALUACIONES_DESEMPENO`, `EMPLEADOS` | Evaluación periódica de subordinados directos. |
+| HU12 — Auditoría | tabla de auditoría, `USUARIOS` | Consulta de acciones sensibles y cambios de rol. |
 
 ---
 

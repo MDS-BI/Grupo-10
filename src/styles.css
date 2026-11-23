@@ -1243,3 +1243,40 @@ a {
     letter-spacing: 0.04em;
   }
 }
+
+/* Interaccion y foco visibles */
+.btn:focus-visible,
+.icon-button:focus-visible,
+.link-button:focus-visible,
+.nav-module:focus-visible,
+.demo-user:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--brand-soft);
+  outline-offset: 2px;
+}
+
+.feedback,
+.toast,
+.empty-state {
+  animation: fade-in 0.18s ease both;
+}
+
+.role-select {
+  min-width: 190px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

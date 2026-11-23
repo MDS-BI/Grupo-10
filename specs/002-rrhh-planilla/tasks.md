@@ -2,7 +2,7 @@
 
 **Entrada**: Documentos de diseño desde `/specs/002-rrhh-planilla/`  
 **Prerrequisitos**: [plan.md](plan.md) (obligatorio), [spec.md](spec.md) (obligatorio para las historias de usuario), [research.md](research.md), [data-model.md](data-model.md), [contracts/](contracts/)  
-**Estado**: Implementación MVP completada — 63 pruebas automatizadas, build de producción validado y demo funcional. Las casillas se conservan como trazabilidad del plan; quedan verificaciones manuales de rendimiento (T083) y ensayo de demo (T087).
+**Estado**: Implementación MVP completada - 71 pruebas automatizadas en 18 archivos, build de producción validado, rendimiento con 500 empleados verificado y demo funcional. Las casillas se conservan como trazabilidad del plan; queda el ensayo de demo (T087).
 **Formato**: `[ID] [P?] [HU] Descripción`
 
 - `[P]` = tarea paralelizable con otras tareas de la misma fase.
@@ -177,7 +177,7 @@
 
 - [ ] T058 [P] [HU8] Añadir pruebas unitarias de la matriz RBAC en `tests/unit/hr-auth.test.js`
 - [ ] T059 [P] [HU8] Añadir pruebas de integración de acceso por rol y URL en `tests/integration/rbac.test.js`
-- [ ] T060 [HU8] Implementar la pantalla de administración de usuarios y roles
+- [X] T060 [HU8] Implementar la pantalla de administración de usuarios y roles en `src/hr/components/users.js`
 - [ ] T061 [HU8] Restringir navegación, acciones y rutas según el rol
 - [ ] T062 [HU8] Ocultar datos sensibles (salario, banco, salud) a roles no autorizados
 - [ ] T063 [HU8] Aplicar cambios de rol en el siguiente inicio de sesión y denegar acceso sin rol
@@ -209,10 +209,10 @@
 **Prueba Independiente**: Un administrador crea un beneficio, inscribe a un colaborador, finaliza la inscripción y desactiva el beneficio; una inscripción duplicada activa o en un beneficio inactivo se rechaza.
 
 - [ ] T069 [P] [HU10] Añadir pruebas unitarias de beneficios, vigencia de inscripciones y consolidación de costo en `tests/unit/hr-storage.test.js`
-- [ ] T070 [P] [HU10] Añadir pruebas de integración de inscripción, finalización y desactivación en `tests/integration/benefits.test.js`
+- [X] T070 [P] [HU10] Añadir pruebas de integración de inscripción, finalización y desactivación en `tests/integration/benefits.test.js`
 - [ ] T071 [HU10] Implementar el catálogo de beneficios con nombre, proveedor, costo y estado (activo/inactivo), incluyendo actualización de costo
 - [ ] T072 [HU10] Implementar la inscripción con estado, la finalización con fecha de término y el historial por empleado
-- [ ] T073 [HU10] Impedir inscripciones duplicadas activas y en beneficios inactivos, y bloquear la eliminación/desactivación de beneficios con inscripciones activas
+- [X] T073 [HU10] Impedir inscripciones duplicadas activas y en beneficios inactivos, bloquear la eliminación con inscripciones activas o históricas y permitir la desactivación cuando solo queda historial
 
 **Punto de control**: HU10 funcional y con costo consolidado.
 
@@ -242,11 +242,12 @@
 - [ ] T080 [P] Implementar búsqueda y filtros por nombre, código, área, cargo, estado y período
 - [ ] T081 [P] Revisar accesibilidad (etiquetas, foco, contraste) y comportamiento responsivo
 - [ ] T082 [P] Sanitizar entradas y revisar la privacidad de datos sensibles
-- [ ] T083 Verificar rendimiento con 500 empleados y 500 registros de asistencia
-- [ ] T084 Ejecutar la suite completa de pruebas y corregir regresiones
-- [ ] T085 Ejecutar el build de producción y verificar que la aplicación inicia sin errores
-- [ ] T086 Actualizar `README.md` y `quickstart.md` con el estado final y las instrucciones
-- [ ] T087 Preparar y ejecutar la demo integrada de 5 minutos con el guion de las 11 HU
+- [X] T083 Verificar rendimiento con 500 empleados y 500 registros de asistencia en `tests/integration/performance.test.js`
+- [X] T084 Ejecutar la suite completa del módulo 002 (`npm test`) y corregir regresiones; los tests del módulo 001 se conservan fuera de esta configuración
+- [X] T085 Ejecutar el build de producción y verificar que la aplicación inicia sin errores
+- [X] T086 Actualizar `README.md` y `quickstart.md` con el estado final y las instrucciones
+- [ ] T087 Preparar y ejecutar la demo integrada de 5 minutos con el guion de las 12 HU
+- [X] T088 [HU12] Documentar y probar la vista de auditoría en `tests/integration/audit-view.test.js`
 
 **Punto de control**: El MVP queda integrado, probado y demostrable.
 
@@ -269,6 +270,7 @@
 - **HU9 (Fase 11)**: depende de HU6 (asistencia registrada).
 - **HU10 (Fase 12)**: depende de HU4 (empleados).
 - **HU11 (Fase 13)**: depende de HU4 y HU8 (empleados y roles).
+- **HU12 (Fase 14)**: depende de HU8 y del registro de auditoría de la Fase 2.
 - **Fase 14 (Integración)**: depende de que las HU seleccionadas para la entrega estén completas.
 
 ### Oportunidades paralelas

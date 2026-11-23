@@ -10,9 +10,11 @@ import { audit } from '../audit.js';
 import { canApproveRequests, canManage } from '../auth.js';
 import { daysBetweenInclusive, escapeHtml, formatDate, todayISO } from '../utils.js';
 import {
+  attachExampleData,
   attachTableFilter,
   card,
   errorsSummary,
+  exampleButton,
   field,
   formValues,
   pageHeader,
@@ -110,6 +112,7 @@ export function render(container, ctx) {
               ${textareaField({ label: 'Comentario', name: 'comentario', rows: 2 })}
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+                ${exampleButton()}
               </div>
             </form>
           `,
@@ -257,6 +260,13 @@ export function render(container, ctx) {
 
   const form = container.querySelector('#permission-form');
   if (form) {
+    attachExampleData(form, {
+      empleado_id: employeeOptions[0]?.value,
+      tipo_permiso_id: types[0]?.tipo_permiso_id,
+      fecha_inicio: '2026-11-23',
+      fecha_fin: '2026-11-25',
+      comentario: 'Solicitud de ejemplo para probar el flujo de aprobacion.'
+    });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const values = formValues(form);

@@ -10,10 +10,12 @@ import { audit } from '../audit.js';
 import { canManage, canViewSalary } from '../auth.js';
 import { escapeHtml, formatCLP, formatDate } from '../utils.js';
 import {
+  attachExampleData,
   attachTableFilter,
   badge,
   card,
   errorsSummary,
+  exampleButton,
   feedback,
   field,
   formValues,
@@ -120,6 +122,7 @@ export function render(container, ctx) {
                   })}
                   <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Guardar contrato</button>
+                    ${exampleButton()}
                     <button type="reset" class="btn btn-ghost">Limpiar</button>
                   </div>
                 </form>
@@ -137,6 +140,13 @@ export function render(container, ctx) {
 
   if (canEdit) {
     const form = container.querySelector('#contract-form');
+    attachExampleData(form, {
+      empleado_id: employees.find((employee) => employee.estado_laboral !== 'Desvinculado')?.empleado_id,
+      tipo_contrato: CONTRACT_TYPES[0],
+      fecha_inicio: '2026-11-01',
+      salario_base: 1000000,
+      codigo_moneda: 'CLP'
+    });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const values = formValues(form);

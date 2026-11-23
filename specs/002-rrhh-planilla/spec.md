@@ -2,7 +2,7 @@
 
 **Rama de la funcionalidad**: `002-rrhh-planilla`  
 **Creada**: 2026-11-02  
-**Estado**: Borrador  
+**Estado**: Implementado y validado para la demo final  
 **Entrada**: Descripción del usuario: "Gestionar la información del personal y la administración de recursos humanos: fichas laborales, contratos, permisos, asistencia, beneficios, evaluaciones y nóminas de pago, sobre el modelo relacional oficial del ERP."
 
 ## Propósito
@@ -165,6 +165,7 @@ Como administrador de RRHH, quiero asignar roles y limitar las acciones y los da
 5. **Dado** un usuario autenticado, **cuando** intenta acceder a una pantalla o acción fuera de sus permisos por navegación o por URL directa, **entonces** el sistema bloquea la operación, muestra un mensaje claro y no expone datos sensibles.
 6. **Dado** un usuario sin rol asignado, **cuando** intenta acceder al módulo, **entonces** el sistema le deniega el acceso hasta que un administrador le asigne un rol.
 7. **Dado** un cambio de rol realizado por un administrador, **cuando** el usuario afectado vuelve a iniciar sesión, **entonces** los nuevos permisos se aplican correctamente.
+8. **Dado** un administrador de RRHH, **cuando** abre la pantalla de usuarios y roles, **entonces** puede asignar un rol a cada usuario demo, ver el cambio en la tabla y comprobar que la acción queda registrada en auditoría.
 
 ---
 
@@ -191,7 +192,7 @@ Como administrador de RRHH, quiero administrar el catálogo de beneficios, inscr
 
 **Por qué esta prioridad**: Los beneficios son parte de la propuesta laboral y del costo de personal; su registro permite auditar inscripciones, controlar su vigencia y consolidar el gasto asociado sin dejar inscripciones activas indefinidas.
 
-**Prueba Independiente**: Un administrador crea un beneficio, inscribe a un colaborador, verifica que la inscripción aparece como activa en su historial, finaliza la inscripción y comprueba que el beneficio puede retirarse del catálogo cuando ya no quedan inscripciones activas; una inscripción duplicada activa se rechaza.
+**Prueba Independiente**: Un administrador crea un beneficio, inscribe a un colaborador, verifica que la inscripción aparece como activa en su historial y la finaliza. Comprueba que el beneficio solo puede eliminarse cuando no tiene inscripciones; si conserva inscripciones finalizadas, puede desactivarlo pero no borrarlo; una inscripción duplicada activa o en un beneficio inactivo se rechaza.
 
 **Escenarios de Aceptación**:
 
@@ -220,6 +221,22 @@ Como jefatura, quiero registrar evaluaciones periódicas de desempeño de mis co
 2. **Dado** un colaborador autenticado, **cuando** consulta sus evaluaciones, **entonces** solo ve las propias.
 3. **Dado** un valor de calificación menor que 1.00 o mayor que 5.00, **cuando** se intenta guardar, **entonces** el sistema lo rechaza con un mensaje claro.
 4. **Dado** un colaborador que no es subordinado directo del evaluador, **cuando** se intenta evaluar, **entonces** el sistema lo impide.
+
+---
+
+### Historia de Usuario 12 - Consulta de auditoría de acciones sensibles (Prioridad: P2)
+
+Como administrador de RRHH, quiero consultar el registro de acciones sensibles para verificar quién modificó salarios, datos bancarios, roles, beneficios o períodos de nómina.
+
+**Por qué esta prioridad**: La trazabilidad ya se registra en el módulo, pero sin una pantalla de consulta el equipo no puede revisar los cambios ni responder ante una inconsistencia en la demo.
+
+**Prueba Independiente**: Tras cambiar el rol de un usuario, el administrador abre la vista de auditoría y encuentra el evento con usuario, rol, acción y detalle; un empleado no puede acceder a esa vista.
+
+**Escenarios de Aceptación**:
+
+1. **Dado** un administrador autenticado, **cuando** abre la vista de auditoría, **entonces** ve los eventos registrados ordenados del más reciente al más antiguo.
+2. **Dado** un cambio de rol, salario, datos bancarios o reapertura de nómina, **cuando** se consulta la auditoría, **entonces** el evento muestra usuario, rol, acción, entidad y detalle.
+3. **Dado** un usuario con rol Empleado, **cuando** intenta acceder a la auditoría por navegación o por URL directa, **entonces** el sistema bloquea el acceso y no expone los registros.
 
 ---
 
@@ -327,6 +344,8 @@ Como jefatura, quiero registrar evaluaciones periódicas de desempeño de mis co
 - **FR-054**: El sistema DEBE mantener la integridad referencial al crear, editar y eliminar registros, incluyendo la eliminación en cascada cuando corresponda.
 - **FR-055**: El sistema DEBE ser usable con al menos 500 empleados y 500 registros de asistencia sin pérdida de funcionalidad.
 - **FR-056**: El sistema DEBE ser responsivo y accesible con etiquetas, foco de teclado, contraste y mensajes de error claros.
+- **FR-057**: El sistema DEBE ofrecer una pantalla de administración de usuarios demo y asignación de roles solo para el administrador de RRHH, registrando cada cambio en auditoría.
+- **FR-058**: El sistema DEBE permitir a los roles autorizados consultar la auditoría de acciones sensibles y denegar el acceso al resto de los roles.
 
 ### Entidades Clave *(incluir si la funcionalidad implica datos)*
 

@@ -2,7 +2,7 @@
 
 ## Estado
 
-El módulo se encuentra **implementado y funcional** como MVP académico. La aplicación incluye los cuatro roles demo, datos semilla, persistencia en `localStorage`, auditoría y 63 pruebas automatizadas.
+El módulo se encuentra **implementado y funcional** como MVP académico. La aplicación incluye los cuatro roles demo, datos semilla, persistencia en `localStorage`, pantalla de usuarios y roles, consulta de auditoría y 71 pruebas automatizadas.
 
 ## Configuración
 
@@ -29,7 +29,7 @@ El módulo se encuentra **implementado y funcional** como MVP académico. La apl
 
 1. Iniciar sesión como **Administrador de RRHH**.
 2. Crear un departamento y un cargo (HU1 y HU2).
-3. Registrar un colaborador y generar su contrato (HU4).
+3. Registrar un colaborador y generar su contrato (HU4). Los formularios incluyen **Cargar ejemplo** para completar campos de prueba.
 4. Iniciar sesión como **Empleado** y actualizar los datos de contacto (HU3).
 5. Enviar una solicitud de permiso (HU5).
 6. Iniciar sesión como **Jefatura** y aprobar o rechazar la solicitud (HU5).
@@ -39,6 +39,8 @@ El módulo se encuentra **implementado y funcional** como MVP académico. La apl
 10. Verificar la papeleta desde la sesión del empleado (HU7).
 11. Revisar el panel de RRHH con dotación, ausentismo y costo de nómina.
 12. Inscribir a un colaborador en un beneficio (HU10) y registrar una evaluación de desempeño (HU11).
+13. Cambiar el rol de un usuario demo desde **Usuarios y roles** y comprobar que se aplica al volver a ingresar (HU8).
+14. Abrir **Auditoría** y verificar que el cambio de rol quedó registrado (HU12).
 
 ## Validaciones que se deben comprobar
 
@@ -52,12 +54,14 @@ El módulo se encuentra **implementado y funcional** como MVP académico. La apl
 - El sueldo líquido siempre es igual al total de haberes menos las deducciones.
 - Un usuario fuera de rol no puede acceder por navegación ni por URL directa.
 - Un colaborador solo ve sus propias papeletas y evaluaciones.
+- Un beneficio con inscripciones activas no se puede eliminar ni desactivar; con inscripciones finalizadas se puede desactivar pero no eliminar.
+- No se pueden crear inscripciones en un beneficio inactivo.
 
 ## Roles de prueba
 
 | Rol | Puede ver | No puede ver |
 |---|---|---|
-| Administrador de RRHH | Departamentos, cargos, empleados, contratos, beneficios | Datos médicos detallados |
+| Administrador de RRHH | Departamentos, cargos, empleados, contratos, beneficios, usuarios y roles, auditoría | Datos médicos detallados |
 | Encargado de Nómina | Períodos, conceptos, liquidaciones | Fichas de personal y datos médicos |
 | Jefatura/Supervisor | Permisos, asistencia y evaluaciones de su equipo | Salario base y datos bancarios |
 | Empleado | Sus papeletas, solicitudes y evaluaciones | Registros de otros colaboradores |

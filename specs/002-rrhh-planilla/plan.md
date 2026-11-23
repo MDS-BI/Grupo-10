@@ -21,7 +21,7 @@ El MVP prioriza los flujos P1: estructura organizacional, altas y contratos, per
 **Tipo de proyecto**: aplicación web de página única (SPA)  
 **Objetivos de rendimiento**: interacciones fluidas con 500 empleados y 500 registros de asistencia; cálculo de nómina de 50 colaboradores en menos de 5 segundos  
 **Restricciones**: sin backend, sin autenticación real, sin librerías pesadas; datos simulados y persistencia local  
-**Escala/Alcance**: 14 entidades, 4 roles, 11 historias de usuario, aproximadamente 10 pantallas de dominio
+**Escala/Alcance**: 14 entidades, 4 roles, 12 historias de usuario, aproximadamente 12 pantallas de dominio
 
 ## Verificación de la Constitución
 

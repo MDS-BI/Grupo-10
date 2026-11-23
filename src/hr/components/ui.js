@@ -223,6 +223,24 @@ export function formValues(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
 
+export function exampleButton() {
+  return '<button type="button" class="btn btn-ghost btn-small" data-fill-example>Cargar ejemplo</button>';
+}
+
+export function attachExampleData(form, values) {
+  const button = form?.querySelector('[data-fill-example]');
+  if (!button) return;
+  button.addEventListener('click', () => {
+    Object.entries(values).forEach(([name, value]) => {
+      const control = form.querySelector(`[name="${name}"]`);
+      if (!control || value === undefined || value === null || value === '') return;
+      control.value = value;
+      control.dispatchEvent(new Event('input', { bubbles: true }));
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+}
+
 export function errorsSummary(errors) {
   const messages = Object.values(errors || {});
   return messages.length ? messages.join(' ') : '';
