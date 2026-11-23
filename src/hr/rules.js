@@ -394,8 +394,13 @@ export function validateEnrollment(data, options = {}) {
   if (!employees.some((employee) => String(employee.empleado_id) === String(data.empleado_id))) {
     errors.empleado_id = 'Debe seleccionar un colaborador valido.';
   }
-  if (!benefits.some((benefit) => String(benefit.beneficio_id) === String(data.beneficio_id))) {
+  const benefit = benefits.find(
+    (item) => String(item.beneficio_id) === String(data.beneficio_id)
+  );
+  if (!benefit) {
     errors.beneficio_id = 'Debe seleccionar un beneficio valido.';
+  } else if (benefit.estado && benefit.estado !== 'activo') {
+    errors.beneficio_id = 'El beneficio no esta vigente para nuevas inscripciones.';
   }
   if (!isValidISODate(data.fecha_inscripcion)) {
     errors.fecha_inscripcion = 'La fecha de inscripcion no es valida.';
@@ -414,6 +419,12 @@ export function benefitHasActiveEnrollments(benefitId, enrollments = loadCollect
   return enrollments.some(
     (enrollment) =>
       String(enrollment.beneficio_id) === String(benefitId) && enrollment.estado !== 'finalizada'
+  );
+}
+
+export function benefitHasEnrollments(benefitId, enrollments = loadCollection('beneficiosEmpleado')) {
+  return enrollments.some(
+    (enrollment) => String(enrollment.beneficio_id) === String(benefitId)
   );
 }
 

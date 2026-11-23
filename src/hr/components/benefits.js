@@ -1,6 +1,7 @@
 import { addItem, deleteItem, loadCollection, updateItem } from '../storage.js';
 import {
   benefitHasActiveEnrollments,
+  benefitHasEnrollments,
   employeeName,
   validateBenefit,
   validateEnrollment
@@ -9,10 +10,13 @@ import { audit } from '../audit.js';
 import { canManage } from '../auth.js';
 import { escapeHtml, formatCLP, formatDate, todayISO } from '../utils.js';
 import {
+  attachExampleData,
   attachTableFilter,
+  badge,
   card,
   confirmAction,
   errorsSummary,
+  exampleButton,
   field,
   formValues,
   pageHeader,
@@ -79,6 +83,13 @@ export function render(container, ctx) {
               render: (benefit) => escapeHtml(formatCLP(benefit.costo))
             },
             {
+              label: 'Estado',
+              render: (benefit) =>
+                benefit.estado === 'inactivo'
+                  ? badge('Inactivo', 'danger')
+                  : badge('Activo', 'success')
+            },
+            {
               label: 'Inscripciones activas',
               render: (benefit) =>
                 String(
@@ -93,11 +104,21 @@ export function render(container, ctx) {
               ? [
                   {
                     label: 'Acciones',
-                    render: (benefit) => `
-                      <div class="inline-actions">
-                        <button type="button" class="btn btn-small" data-edit-benefit="${benefit.beneficio_id}">Editar</button>
-                        <button type="button" class="btn btn-small btn-danger" data-delete-benefit="${benefit.beneficio_id}">Eliminar</button>
-                      </div>`
+                    render: (benefit) => {
+                      const soloHistorial =
+                        benefitHasEnrollments(benefit.beneficio_id, enrollments) &&
+                        !benefitHasActiveEnrollments(benefit.beneficio_id, enrollments);
+                      return `
+                        <div class="inline-actions">
+                          <button type="button" class="btn btn-small" data-edit-benefit="${benefit.beneficio_id}">Editar</button>
+                          ${
+                            soloHistorial && benefit.estado !== 'inactivo'
+                              ? `<button type="button" class="btn btn-small" data-deactivate-benefit="${benefit.beneficio_id}">Desactivar</button>`
+                              : ''
+                          }
+                          <button type="button" class="btn btn-small btn-danger" data-delete-benefit="${benefit.beneficio_id}">Eliminar</button>
+                        </div>`;
+                    }
                   }
                 ]
               : [])
@@ -123,6 +144,7 @@ export function render(container, ctx) {
                   ${field({ label: 'Costo mensual', name: 'costo', type: 'number', min: 0, step: '1', required: true })}
                   <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Guardar beneficio</button>
+                    ${exampleButton()}
                     <button type="reset" class="btn btn-ghost">Limpiar</button>
                   </div>
                 </form>
@@ -153,10 +175,12 @@ export function render(container, ctx) {
                 ${selectField({
                   label: 'Beneficio',
                   name: 'beneficio_id',
-                  options: benefits.map((benefit) => ({
-                    value: benefit.beneficio_id,
-                    label: `${benefit.nombre_beneficio} (${formatCLP(benefit.costo)})`
-                  })),
+                  options: benefits
+                    .filter((benefit) => benefit.estado !== 'inactivo')
+                    .map((benefit) => ({
+                      value: benefit.beneficio_id,
+                      label: `${benefit.nombre_beneficio} (${formatCLP(benefit.costo)})`
+                    })),
                   required: true
                 })}
                 ${field({ label: 'Fecha de inscripcion', name: 'fecha_inscripcion', type: 'date', value: todayISO(), required: true })}
@@ -236,6 +260,11 @@ export function render(container, ctx) {
   attachTableFilter(container, container.querySelector('#benefit-filter'));
 
   const form = container.querySelector('#benefit-form');
+  attachExampleData(form, {
+    nombre_beneficio: 'Beneficio de ejemplo',
+    proveedor: 'Proveedor de ejemplo',
+    costo: 10000
+  });
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const values = formValues(form);
@@ -288,10 +317,28 @@ export function render(container, ctx) {
         );
         return;
       }
+      if (benefitHasEnrollments(benefitId, enrollments)) {
+        showFeedback(
+          feedbackSlot,
+          'No se puede eliminar el beneficio porque tiene inscripciones historicas. Conserve el historial y desactivelo en su lugar.'
+        );
+        return;
+      }
       if (!confirmAction('¿Confirma eliminar este beneficio?')) return;
       deleteItem('beneficios', benefitId);
       audit('Eliminacion de beneficio', 'beneficios', String(benefitId), user);
       toast('Beneficio eliminado.');
+      ctx.refresh();
+    });
+  });
+
+  container.querySelectorAll('[data-deactivate-benefit]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const benefitId = button.dataset.deactivateBenefit;
+      if (!confirmAction('¿Confirma desactivar este beneficio? No se podran crear nuevas inscripciones.')) return;
+      updateItem('beneficios', benefitId, { estado: 'inactivo' });
+      audit('Desactivacion de beneficio', 'beneficios', String(benefitId), user);
+      toast('Beneficio desactivado.');
       ctx.refresh();
     });
   });
