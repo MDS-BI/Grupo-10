@@ -3,6 +3,7 @@ import {
   benefitHasActiveEnrollments,
   benefitHasEnrollments,
   employeeName,
+  isEnrollmentActive,
   validateBenefit,
   validateEnrollment
 } from '../rules.js';
@@ -47,7 +48,7 @@ export function render(container, ctx) {
         .filter(
           (enrollment) =>
             String(enrollment.empleado_id) === String(employee.empleado_id) &&
-            enrollment.estado !== 'finalizada'
+            isEnrollmentActive(enrollment)
         )
         .reduce((sum, enrollment) => {
           const benefit = benefits.find(
@@ -96,7 +97,7 @@ export function render(container, ctx) {
                   enrollments.filter(
                     (enrollment) =>
                       String(enrollment.beneficio_id) === String(benefit.beneficio_id) &&
-                      enrollment.estado !== 'finalizada'
+                      isEnrollmentActive(enrollment)
                   ).length
                 )
             },
@@ -218,7 +219,7 @@ export function render(container, ctx) {
                 {
                   label: 'Acciones',
                   render: (enrollment) =>
-                    enrollment.estado === 'finalizada'
+                    !isEnrollmentActive(enrollment)
                       ? '<span class="muted">Finalizada</span>'
                       : `<button type="button" class="btn btn-small" data-finish-enrollment="${enrollment.beneficio_empleado_id}">Finalizar</button>`
                 }
@@ -272,7 +273,8 @@ export function render(container, ctx) {
     const payload = {
       nombre_beneficio: values.nombre_beneficio.trim(),
       proveedor: values.proveedor.trim(),
-      costo: Number(values.costo)
+      costo: Number(values.costo),
+      ...(editingId ? {} : { estado: 'activo' })
     };
     const validation = validateBenefit(payload, { benefits, editingId });
     if (!validation.valid) {

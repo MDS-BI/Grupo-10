@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+﻿import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { bootApp, setField, submit } from '../helpers/hr.js';
 
 describe('HU10 - beneficios', () => {
