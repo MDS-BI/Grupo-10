@@ -28,6 +28,7 @@ export const MODULES = [
   { id: 'beneficios', label: 'Beneficios', icon: 'gift' },
   { id: 'evaluaciones', label: 'Evaluaciones', icon: 'star' },
   { id: 'perfil', label: 'Mi perfil', icon: 'user' },
+  { id: 'usuarios', label: 'Usuarios y roles', icon: 'user' },
   { id: 'auditoria', label: 'Auditoria', icon: 'shield' }
 ];
 
@@ -43,6 +44,7 @@ const ACCESS = {
     'nomina',
     'beneficios',
     'evaluaciones',
+    'usuarios',
     'auditoria'
   ],
   [ROLES.NOMINA]: ['dashboard', 'empleados', 'asistencia', 'nomina', 'beneficios', 'evaluaciones'],
@@ -60,6 +62,7 @@ const MANAGE = {
     'nomina',
     'beneficios',
     'evaluaciones',
+    'usuarios',
     'auditoria'
   ],
   [ROLES.NOMINA]: ['nomina', 'asistencia'],

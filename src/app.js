@@ -24,6 +24,7 @@ import * as payslips from './hr/components/payslips.js';
 import * as benefits from './hr/components/benefits.js';
 import * as evaluations from './hr/components/evaluations.js';
 import * as profile from './hr/components/profile.js';
+import * as users from './hr/components/users.js';
 import * as auditView from './hr/components/audit-view.js';
 
 const VIEWS = {
@@ -39,6 +40,7 @@ const VIEWS = {
   beneficios: benefits,
   evaluaciones: evaluations,
   perfil: profile,
+  usuarios: users,
   auditoria: auditView
 };
 
