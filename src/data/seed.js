@@ -180,6 +180,134 @@ const employees = [
     direccion: 'Rengo 77, Concepcion',
     banco: 'Banco Falabella',
     numero_cuenta: '**** 5566'
+  },
+  {
+    empleado_id: 11,
+    departamento_id: 2,
+    cargo_id: 6,
+    supervisor_id: 1,
+    nombres: 'Valentina',
+    apellidos: 'Rios',
+    rut: '30.111.111-1',
+    correo_electronico: 'valentina.rios@empresa.cl',
+    fecha_contratacion: '2024-07-01',
+    estado_laboral: 'Activo',
+    telefono: '+56 9 1111 2211',
+    direccion: 'Av. Central 480, Concepcion',
+    banco: 'Banco Estado',
+    numero_cuenta: '**** 4488'
+  },
+  {
+    empleado_id: 12,
+    departamento_id: 2,
+    cargo_id: 6,
+    supervisor_id: 1,
+    nombres: 'Tomas',
+    apellidos: 'Herrera',
+    rut: '30.222.222-2',
+    correo_electronico: 'tomas.herrera@empresa.cl',
+    fecha_contratacion: '2025-05-12',
+    estado_laboral: 'Activo',
+    telefono: '+56 9 2222 3322',
+    direccion: 'Los Aromos 210, Concepcion',
+    banco: 'Banco de Chile',
+    numero_cuenta: '**** 7712'
+  },
+  {
+    empleado_id: 13,
+    departamento_id: 3,
+    cargo_id: 3,
+    supervisor_id: 2,
+    nombres: 'Sofia',
+    apellidos: 'Munoz',
+    rut: '30.333.333-3',
+    correo_electronico: 'sofia.munoz@empresa.cl',
+    fecha_contratacion: '2024-09-02',
+    estado_laboral: 'Activo',
+    telefono: '+56 9 3333 4433',
+    direccion: 'Calle Freire 640, Concepcion',
+    banco: 'Banco BCI',
+    numero_cuenta: '**** 9900'
+  },
+  {
+    empleado_id: 14,
+    departamento_id: 3,
+    cargo_id: 3,
+    supervisor_id: 2,
+    nombres: 'Matias',
+    apellidos: 'Fuentes',
+    rut: '30.444.444-4',
+    correo_electronico: 'matias.fuentes@empresa.cl',
+    fecha_contratacion: '2025-07-21',
+    estado_laboral: 'Activo',
+    telefono: '+56 9 4444 5544',
+    direccion: 'Barros Arana 330, Concepcion',
+    banco: 'Banco Estado',
+    numero_cuenta: '**** 2154'
+  },
+  {
+    empleado_id: 15,
+    departamento_id: 4,
+    cargo_id: 4,
+    supervisor_id: 7,
+    nombres: 'Camila',
+    apellidos: 'Sepulveda',
+    rut: '30.555.555-5',
+    correo_electronico: 'camila.sepulveda@empresa.cl',
+    fecha_contratacion: '2024-11-04',
+    estado_laboral: 'Activo',
+    telefono: '+56 9 5555 6655',
+    direccion: 'Paicavi 1200, Concepcion',
+    banco: 'Banco Santander',
+    numero_cuenta: '**** 3301'
+  },
+  {
+    empleado_id: 16,
+    departamento_id: 4,
+    cargo_id: 4,
+    supervisor_id: 7,
+    nombres: 'Benjamin',
+    apellidos: 'Cortes',
+    rut: '30.666.666-6',
+    correo_electronico: 'benjamin.cortes@empresa.cl',
+    fecha_contratacion: '2025-08-18',
+    estado_laboral: 'Activo',
+    telefono: '+56 9 6666 7766',
+    direccion: 'San Martin 1420, Concepcion',
+    banco: 'Banco de Chile',
+    numero_cuenta: '**** 8820'
+  },
+  {
+    empleado_id: 17,
+    departamento_id: 5,
+    cargo_id: 5,
+    supervisor_id: 4,
+    nombres: 'Isidora',
+    apellidos: 'Vega',
+    rut: '30.777.777-7',
+    correo_electronico: 'isidora.vega@empresa.cl',
+    fecha_contratacion: '2024-03-11',
+    estado_laboral: 'Activo',
+    telefono: '+56 9 7777 8877',
+    direccion: 'Colo Colo 720, Concepcion',
+    banco: 'Banco Falabella',
+    numero_cuenta: '**** 5240'
+  },
+  {
+    empleado_id: 18,
+    departamento_id: 5,
+    cargo_id: 5,
+    supervisor_id: 4,
+    nombres: 'Andres',
+    apellidos: 'Molina',
+    rut: '30.888.888-8',
+    correo_electronico: 'andres.molina@empresa.cl',
+    fecha_contratacion: '2025-02-03',
+    estado_laboral: 'Activo',
+    telefono: '+56 9 8888 9988',
+    direccion: 'Av. Alemana 2310, Concepcion',
+    banco: 'Banco Itau',
+    numero_cuenta: '**** 6116'
   }
 ];
 
@@ -193,7 +321,15 @@ const contracts = [
   { contrato_id: 7, empleado_id: 7, tipo_contrato: 'Indefinido', fecha_inicio: '2023-02-20', fecha_fin: null, salario_base: 3000000, codigo_moneda: 'CLP' },
   { contrato_id: 8, empleado_id: 8, tipo_contrato: 'Plazo fijo', fecha_inicio: '2024-04-08', fecha_fin: '2026-12-31', salario_base: 1300000, codigo_moneda: 'CLP' },
   { contrato_id: 9, empleado_id: 9, tipo_contrato: 'Indefinido', fecha_inicio: '2025-01-13', fecha_fin: null, salario_base: 2200000, codigo_moneda: 'CLP' },
-  { contrato_id: 10, empleado_id: 10, tipo_contrato: 'Plazo fijo', fecha_inicio: '2025-03-03', fecha_fin: '2026-12-31', salario_base: 1150000, codigo_moneda: 'CLP' }
+  { contrato_id: 10, empleado_id: 10, tipo_contrato: 'Plazo fijo', fecha_inicio: '2025-03-03', fecha_fin: '2026-12-31', salario_base: 1150000, codigo_moneda: 'CLP' },
+  { contrato_id: 11, empleado_id: 11, tipo_contrato: 'Indefinido', fecha_inicio: '2024-07-01', fecha_fin: null, salario_base: 1450000, codigo_moneda: 'CLP' },
+  { contrato_id: 12, empleado_id: 12, tipo_contrato: 'Indefinido', fecha_inicio: '2025-05-12', fecha_fin: null, salario_base: 1350000, codigo_moneda: 'CLP' },
+  { contrato_id: 13, empleado_id: 13, tipo_contrato: 'Indefinido', fecha_inicio: '2024-09-02', fecha_fin: null, salario_base: 2600000, codigo_moneda: 'CLP' },
+  { contrato_id: 14, empleado_id: 14, tipo_contrato: 'Indefinido', fecha_inicio: '2025-07-21', fecha_fin: null, salario_base: 2450000, codigo_moneda: 'CLP' },
+  { contrato_id: 15, empleado_id: 15, tipo_contrato: 'Indefinido', fecha_inicio: '2024-11-04', fecha_fin: null, salario_base: 1250000, codigo_moneda: 'CLP' },
+  { contrato_id: 16, empleado_id: 16, tipo_contrato: 'Indefinido', fecha_inicio: '2025-08-18', fecha_fin: null, salario_base: 1200000, codigo_moneda: 'CLP' },
+  { contrato_id: 17, empleado_id: 17, tipo_contrato: 'Indefinido', fecha_inicio: '2024-03-11', fecha_fin: null, salario_base: 2350000, codigo_moneda: 'CLP' },
+  { contrato_id: 18, empleado_id: 18, tipo_contrato: 'Indefinido', fecha_inicio: '2025-02-03', fecha_fin: null, salario_base: 2250000, codigo_moneda: 'CLP' }
 ];
 
 const benefits = [
@@ -207,7 +343,11 @@ const employeeBenefits = [
   { beneficio_empleado_id: 2, empleado_id: 3, beneficio_id: 2, fecha_inscripcion: '2025-04-01', estado: 'activa' },
   { beneficio_empleado_id: 3, empleado_id: 7, beneficio_id: 1, fecha_inscripcion: '2025-02-10', estado: 'activa' },
   { beneficio_empleado_id: 4, empleado_id: 10, beneficio_id: 2, fecha_inscripcion: '2025-06-01', estado: 'activa' },
-  { beneficio_empleado_id: 5, empleado_id: 10, beneficio_id: 3, fecha_inscripcion: '2025-06-01', estado: 'activa' }
+  { beneficio_empleado_id: 5, empleado_id: 10, beneficio_id: 3, fecha_inscripcion: '2025-06-01', estado: 'activa' },
+  { beneficio_empleado_id: 6, empleado_id: 11, beneficio_id: 1, fecha_inscripcion: '2025-03-01', estado: 'activa' },
+  { beneficio_empleado_id: 7, empleado_id: 13, beneficio_id: 1, fecha_inscripcion: '2025-04-15', estado: 'activa' },
+  { beneficio_empleado_id: 8, empleado_id: 15, beneficio_id: 2, fecha_inscripcion: '2025-06-10', estado: 'activa' },
+  { beneficio_empleado_id: 9, empleado_id: 17, beneficio_id: 1, fecha_inscripcion: '2025-02-20', estado: 'activa' }
 ];
 
 const permissionTypes = [
@@ -239,6 +379,94 @@ const permissionRequests = [
     estado: 'Aprobada',
     comentario: 'Aprobado por jefatura directa.',
     fecha_solicitud: '2026-09-01'
+  },
+  {
+    solicitud_permiso_id: 3,
+    empleado_id: 3,
+    tipo_permiso_id: 1,
+    aprobado_por: 7,
+    fecha_inicio: '2026-10-19',
+    fecha_fin: '2026-10-23',
+    estado: 'Aprobada',
+    comentario: 'Vacaciones anuales aprobadas.',
+    fecha_solicitud: '2026-10-01'
+  },
+  {
+    solicitud_permiso_id: 4,
+    empleado_id: 8,
+    tipo_permiso_id: 2,
+    aprobado_por: 1,
+    fecha_inicio: '2026-10-08',
+    fecha_fin: '2026-10-09',
+    estado: 'Aprobada',
+    comentario: 'Licencia medica respaldada con certificado.',
+    fecha_solicitud: '2026-10-06'
+  },
+  {
+    solicitud_permiso_id: 5,
+    empleado_id: 13,
+    tipo_permiso_id: 1,
+    aprobado_por: null,
+    fecha_inicio: '2026-11-23',
+    fecha_fin: '2026-11-27',
+    estado: 'Pendiente',
+    comentario: '',
+    fecha_solicitud: '2026-11-02'
+  },
+  {
+    solicitud_permiso_id: 6,
+    empleado_id: 15,
+    tipo_permiso_id: 3,
+    aprobado_por: null,
+    fecha_inicio: '2026-10-26',
+    fecha_fin: '2026-10-27',
+    estado: 'Pendiente',
+    comentario: '',
+    fecha_solicitud: '2026-10-12'
+  },
+  {
+    solicitud_permiso_id: 7,
+    empleado_id: 4,
+    tipo_permiso_id: 1,
+    aprobado_por: 1,
+    fecha_inicio: '2026-11-02',
+    fecha_fin: '2026-11-06',
+    estado: 'Aprobada',
+    comentario: 'Vacaciones programadas con reemplazo interno.',
+    fecha_solicitud: '2026-10-15'
+  },
+  {
+    solicitud_permiso_id: 8,
+    empleado_id: 17,
+    tipo_permiso_id: 4,
+    aprobado_por: 4,
+    fecha_inicio: '2026-10-05',
+    fecha_fin: '2026-10-06',
+    estado: 'Rechazada',
+    comentario: 'Rechazada por cierre contable del periodo.',
+    fecha_solicitud: '2026-09-28'
+  },
+  {
+    solicitud_permiso_id: 9,
+    empleado_id: 11,
+    tipo_permiso_id: 1,
+    aprobado_por: null,
+    fecha_inicio: '2026-12-14',
+    fecha_fin: '2026-12-18',
+    estado: 'Pendiente',
+    comentario: '',
+    fecha_solicitud: '2026-11-20'
+  },
+  {
+    solicitud_permiso_id: 10,
+    empleado_id: 16,
+    tipo_permiso_id: 1,
+    aprobado_por: 7,
+    fecha_inicio: '2026-10-12',
+    fecha_fin: '2026-10-16',
+    estado: 'Aprobada',
+    comentario: 'Aprobada dentro del cupo del area.',
+    fecha_solicitud: '2026-09-30'
   }
 ];
 
@@ -293,13 +521,105 @@ const evaluations = [
     fecha_evaluacion: '2026-09-29',
     calificacion: 4.0,
     comentarios: 'Buen avance tecnico; se sugiere reforzar documentacion.'
+  },
+  {
+    evaluacion_id: 3,
+    empleado_id: 3,
+    evaluador_id: 7,
+    fecha_evaluacion: '2026-09-28',
+    calificacion: 4.2,
+    comentarios: 'Cumple la meta trimestral de ventas con buen trato al cliente.'
+  },
+  {
+    evaluacion_id: 4,
+    empleado_id: 8,
+    evaluador_id: 1,
+    fecha_evaluacion: '2026-09-27',
+    calificacion: 3.9,
+    comentarios: 'Desempeno estable; puede asumir mayor autonomia en procesos.'
+  },
+  {
+    evaluacion_id: 5,
+    empleado_id: 13,
+    evaluador_id: 2,
+    fecha_evaluacion: '2026-09-26',
+    calificacion: 4.6,
+    comentarios: 'Destaca en calidad de codigo y mentoria a nuevos integrantes.'
+  },
+  {
+    evaluacion_id: 6,
+    empleado_id: 15,
+    evaluador_id: 7,
+    fecha_evaluacion: '2026-09-25',
+    calificacion: 4.1,
+    comentarios: 'Buen cierre de oportunidades y seguimiento de cartera.'
+  }
+];
+
+const bankRequests = [
+  {
+    solicitud_banco_id: 1,
+    empleado_id: 3,
+    banco: 'Banco BCI',
+    numero_cuenta: '**** 7788',
+    estado: 'Pendiente',
+    fecha_solicitud: '2026-10-20',
+    revisado_por: null,
+    fecha_revision: null,
+    comentario: ''
+  },
+  {
+    solicitud_banco_id: 2,
+    empleado_id: 13,
+    banco: 'Banco Estado',
+    numero_cuenta: '**** 9900',
+    estado: 'Pendiente',
+    fecha_solicitud: '2026-11-05',
+    revisado_por: null,
+    fecha_revision: null,
+    comentario: ''
+  },
+  {
+    solicitud_banco_id: 3,
+    empleado_id: 4,
+    banco: 'Banco Santander',
+    numero_cuenta: '**** 2211',
+    estado: 'Aprobada',
+    fecha_solicitud: '2026-09-15',
+    revisado_por: 1,
+    fecha_revision: '2026-09-17',
+    comentario: 'Datos verificados.'
+  },
+  {
+    solicitud_banco_id: 4,
+    empleado_id: 8,
+    banco: 'Banco de Chile',
+    numero_cuenta: '**** 6633',
+    estado: 'Rechazada',
+    fecha_solicitud: '2026-09-20',
+    revisado_por: 1,
+    fecha_revision: '2026-09-22',
+    comentario: 'Numero de cuenta no coincide con el certificado bancario.'
   }
 ];
 
 function buildAttendance() {
   const records = [];
   let id = 1;
-  const workdays = ['2026-10-01', '2026-10-02', '2026-10-05', '2026-10-06', '2026-10-07'];
+  const workdays = [
+    '2026-10-01',
+    '2026-10-02',
+    '2026-10-05',
+    '2026-10-06',
+    '2026-10-07',
+    '2026-10-08',
+    '2026-10-09',
+    '2026-10-12',
+    '2026-10-13',
+    '2026-10-14',
+    '2026-10-15',
+    '2026-10-16'
+  ];
   const exits = ['18:00', '18:00', '17:30', '18:30', '18:00'];
 
   employees.forEach((employee, employeeIndex) => {
@@ -347,6 +667,6 @@ export const SEED = {
   detallesLiquidacion: [],
   evaluaciones: evaluations,
   usuarios: users,
-  solicitudesBanco: [],
+  solicitudesBanco: bankRequests,
   auditoria: []
 };

@@ -11,14 +11,14 @@ describe('HU6 - asistencia y horas extras', () => {
     app.navigate('asistencia');
     const form = document.querySelector('#attendance-form');
     setField(form, 'empleado_id', '10');
-    setField(form, 'fecha_laboral', '2026-10-08');
+    setField(form, 'fecha_laboral', '2026-10-19');
     setField(form, 'hora_entrada', '09:00');
     setField(form, 'hora_salida', '19:00');
     submit(form);
 
     const record = storage
       .loadCollection('asistencia')
-      .find((item) => item.empleado_id === 10 && item.fecha_laboral === '2026-10-08');
+      .find((item) => item.empleado_id === 10 && item.fecha_laboral === '2026-10-19');
     expect(record).toMatchObject({
       horas_trabajadas: 10,
       horas_extras: 2,
@@ -76,7 +76,7 @@ describe('HU6 - asistencia y horas extras', () => {
     option.textContent = 'Javiera Nunez';
     form.querySelector('[name="empleado_id"]').appendChild(option);
     setField(form, 'empleado_id', '10');
-    setField(form, 'fecha_laboral', '2026-10-09');
+    setField(form, 'fecha_laboral', '2026-10-19');
     setField(form, 'hora_entrada', '09:00');
     setField(form, 'hora_salida', '18:00');
     submit(form);

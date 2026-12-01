@@ -12,8 +12,8 @@ describe('HU7 - ejecucion de nomina y papeletas', () => {
     app.navigate('nomina');
     document.querySelector('[data-run="2"]').click();
 
-    expect(storage.loadCollection('liquidaciones')).toHaveLength(10);
-    expect(document.querySelector('#main-content').textContent).toContain('10 liquidacion(es)');
+    expect(storage.loadCollection('liquidaciones')).toHaveLength(18);
+    expect(document.querySelector('#main-content').textContent).toContain('18 liquidacion(es)');
     expect(
       storage.loadCollection('liquidaciones').every((item) => item.sueldo_liquido >= 0)
     ).toBe(true);
@@ -24,7 +24,7 @@ describe('HU7 - ejecucion de nomina y papeletas', () => {
     app.navigate('nomina');
     document.querySelector('[data-run="2"]').click();
     document.querySelector('[data-run="2"]').click();
-    expect(storage.loadCollection('liquidaciones')).toHaveLength(10);
+    expect(storage.loadCollection('liquidaciones')).toHaveLength(18);
   });
 
   test('cierra y reabre el periodo con bloqueo y auditoria', async () => {
@@ -49,7 +49,7 @@ describe('HU7 - ejecucion de nomina y papeletas', () => {
     const { app, storage, auth } = await bootApp('nomina');
     app.navigate('nomina');
     document.querySelector('[data-run="2"]').click();
-    expect(storage.loadCollection('liquidaciones')).toHaveLength(10);
+    expect(storage.loadCollection('liquidaciones')).toHaveLength(18);
 
     auth.logout();
     auth.login(4);

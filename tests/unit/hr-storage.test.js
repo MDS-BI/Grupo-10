@@ -24,17 +24,17 @@ describe('almacenamiento HR sobre localStorage', () => {
   test('carga la semilla de las 14 entidades y colecciones de apoyo', () => {
     expect(loadCollection('departamentos')).toHaveLength(5);
     expect(loadCollection('cargos')).toHaveLength(7);
-    expect(loadCollection('empleados')).toHaveLength(10);
-    expect(loadCollection('contratos')).toHaveLength(10);
+    expect(loadCollection('empleados')).toHaveLength(18);
+    expect(loadCollection('contratos')).toHaveLength(18);
     expect(loadCollection('beneficios')).toHaveLength(3);
-    expect(loadCollection('beneficiosEmpleado')).toHaveLength(5);
-    expect(loadCollection('asistencia')).toHaveLength(50);
+    expect(loadCollection('beneficiosEmpleado')).toHaveLength(9);
+    expect(loadCollection('asistencia')).toHaveLength(216);
     expect(loadCollection('tiposPermiso')).toHaveLength(4);
-    expect(loadCollection('solicitudesPermiso')).toHaveLength(2);
+    expect(loadCollection('solicitudesPermiso')).toHaveLength(10);
     expect(loadCollection('periodosNomina')).toHaveLength(2);
     expect(loadCollection('conceptosNomina')).toHaveLength(6);
     expect(loadCollection('liquidaciones')).toHaveLength(0);
-    expect(loadCollection('evaluaciones')).toHaveLength(2);
+    expect(loadCollection('evaluaciones')).toHaveLength(6);
     expect(loadCollection('usuarios')).toHaveLength(4);
   });
 
@@ -73,7 +73,7 @@ describe('almacenamiento HR sobre localStorage', () => {
   test('ensureSeed repuebla cuando falta una coleccion completa', () => {
     localStorage.removeItem(KEYS.empleados);
     ensureSeed();
-    expect(loadCollection('empleados')).toHaveLength(10);
+    expect(loadCollection('empleados')).toHaveLength(18);
   });
 
   test('tolera JSON corrupto en una coleccion', () => {

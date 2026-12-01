@@ -64,12 +64,12 @@ describe('motor de nomina', () => {
   test('ejecuta la nomina del periodo borrador y es idempotente', () => {
     const first = runPayroll(2, actor);
     expect(first.ok).toBe(true);
-    expect(first.created).toBe(10);
+    expect(first.created).toBe(18);
     expect(first.skipped).toBe(0);
     const liquidations = liquidationsForPeriod(2);
-    expect(liquidations).toHaveLength(10);
+    expect(liquidations).toHaveLength(18);
     const summary = payrollSummary(2);
-    expect(summary.count).toBe(10);
+    expect(summary.count).toBe(18);
     expect(summary.total_haberes).toBeGreaterThan(summary.total_deducciones);
     expect(summary.total_liquido).toBe(summary.total_haberes - summary.total_deducciones);
     expect(liquidationDetails(liquidations[0].liquidacion_id).length).toBeGreaterThanOrEqual(3);
@@ -77,8 +77,8 @@ describe('motor de nomina', () => {
     const second = runPayroll(2, actor);
     expect(second.ok).toBe(true);
     expect(second.created).toBe(0);
-    expect(second.skipped).toBe(10);
-    expect(liquidationsForPeriod(2)).toHaveLength(10);
+    expect(second.skipped).toBe(18);
+    expect(liquidationsForPeriod(2)).toHaveLength(18);
   });
 
   test('excluye colaboradores sin contrato vigente en el periodo', () => {
@@ -97,8 +97,8 @@ describe('motor de nomina', () => {
       numero_cuenta: ''
     });
     const result = runPayroll(2, actor);
-    expect(result.created).toBe(10);
-    expect(liquidationsForPeriod(2)).toHaveLength(10);
+    expect(result.created).toBe(18);
+    expect(liquidationsForPeriod(2)).toHaveLength(18);
   });
 
   test('bloquea ejecucion y edicion en periodos cerrados y audita la reapertura', () => {
@@ -111,7 +111,7 @@ describe('motor de nomina', () => {
 
     const reopened = reopenPeriod(2, actor);
     expect(reopened.ok).toBe(true);
-    expect(runPayroll(2, actor).created).toBe(10);
+    expect(runPayroll(2, actor).created).toBe(18);
     const audit = loadAudit();
     expect(audit.some((entry) => entry.accion === 'Cierre de periodo')).toBe(true);
     expect(audit.some((entry) => entry.accion === 'Reapertura de periodo')).toBe(true);

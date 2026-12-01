@@ -82,7 +82,9 @@ describe('HU3 - ficha y autoservicio del empleado', () => {
     setField(bankForm, 'banco', 'Banco Nuevo');
     setField(bankForm, 'numero_cuenta', '**** 9999');
     submit(bankForm);
-    const request = storage.loadCollection('solicitudesBanco')[0];
+    const request = storage
+      .loadCollection('solicitudesBanco')
+      .find((item) => item.empleado_id === 10 && item.banco === 'Banco Nuevo');
     expect(request).toMatchObject({
       empleado_id: 10,
       banco: 'Banco Nuevo',
@@ -97,10 +99,16 @@ describe('HU3 - ficha y autoservicio del empleado', () => {
     auth.login(1);
     app.initApp(document.getElementById('app'));
     app.navigate('empleados');
-    document.querySelector('[data-approve-bank]').click();
+    document
+      .querySelector(`[data-approve-bank="${request.solicitud_banco_id}"]`)
+      .click();
     expect(
       storage.loadCollection('empleados').find((employee) => employee.empleado_id === 10).banco
     ).toBe('Banco Nuevo');
-    expect(storage.loadCollection('solicitudesBanco')[0].estado).toBe('Aprobada');
+    expect(
+      storage
+        .loadCollection('solicitudesBanco')
+        .find((item) => item.solicitud_banco_id === request.solicitud_banco_id).estado
+    ).toBe('Aprobada');
   });
 });
