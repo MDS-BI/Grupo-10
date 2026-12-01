@@ -1,7 +1,9 @@
 import { ROLE_LABELS, modulesForRole } from '../auth.js';
 import { escapeHtml } from '../utils.js';
+import { isSidebarCollapsed } from '../ui-state.js';
 
 const ICONS = {
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"></path>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
   building: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path><path d="M16 9h3a1 1 0 0 1 1 1v11"></path><path d="M8 7h4M8 11h4M8 15h4M8 19h4"></path>',
   badge: '<rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 17c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3"></path><path d="M15 9h3M15 13h3"></path>',
@@ -68,6 +70,15 @@ function modulesShellUsers(role) {
 
 export function renderShell(user, activeModule, content) {
   const modules = modulesForRole(user.rol);
+  const collapsed = isSidebarCollapsed();
+  const toggleLabel = collapsed ? 'Expandir menu lateral' : 'Contraer menu lateral';
+  const initials = String(user.nombre || '')
+    .split(' ')
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
   const nav = modules
     .map(
       (module) => `
@@ -76,6 +87,8 @@ export function renderShell(user, activeModule, content) {
           class="nav-module ${module.id === activeModule ? 'active' : ''}"
           data-module="${module.id}"
           id="nav-${module.id}"
+          title="${escapeHtml(module.label)}"
+          aria-label="${escapeHtml(module.label)}"
           ${module.id === activeModule ? 'aria-current="page"' : ''}
         >
           ${icon(module.icon)}
@@ -86,9 +99,20 @@ export function renderShell(user, activeModule, content) {
     .join('');
 
   return `
-    <div class="workspace">
+    <div class="workspace ${collapsed ? 'sidebar-collapsed' : ''}">
       <header class="topbar">
         <div class="brand">
+          <button
+            type="button"
+            class="icon-button topbar-toggle"
+            id="sidebar-toggle"
+            aria-controls="sidebar-nav"
+            aria-expanded="${collapsed ? 'false' : 'true'}"
+            aria-label="${toggleLabel}"
+            title="${toggleLabel}"
+          >
+            ${icon('menu')}
+          </button>
           <span class="brand-mark">RR</span>
           <div class="brand-text">
             <strong>RRHH y Planilla</strong>
@@ -100,13 +124,24 @@ export function renderShell(user, activeModule, content) {
             <span class="session-name">${escapeHtml(user.nombre)}</span>
             <span class="role-chip">${escapeHtml(ROLE_LABELS[user.rol] || user.rol)}</span>
           </div>
+          <button
+            type="button"
+            class="profile-button"
+            id="profile-button"
+            data-module="perfil"
+            aria-label="Mi perfil"
+            title="Mi perfil"
+          >
+            <span class="profile-avatar" aria-hidden="true">${escapeHtml(initials)}</span>
+            <span class="profile-label">Mi perfil</span>
+          </button>
           <button type="button" class="icon-button" id="logout-button" title="Cerrar sesion" aria-label="Cerrar sesion">
             ${icon('logout')}
           </button>
         </div>
       </header>
       <aside class="sidebar" aria-label="Modulos del sistema">
-        <nav class="side-nav">${nav}</nav>
+        <nav class="side-nav" id="sidebar-nav">${nav}</nav>
         ${
           user.rol === 'admin_rrhh'
             ? `<div class="sidebar-footer">

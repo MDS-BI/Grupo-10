@@ -19,6 +19,7 @@ El MVP prioriza los flujos P1: estructura organizacional, altas y contratos, per
 **Pruebas**: Vitest para pruebas unitarias y de integración con jsdom  
 **Plataforma objetivo**: navegadores modernos de escritorio y móviles  
 **Tipo de proyecto**: aplicación web de página única (SPA)  
+**Marco de navegación (shell)**: barra superior fija con marca, información de sesión, acceso a "Mi perfil" en la esquina superior derecha y cierre de sesión; menú lateral retráctil (riel de iconos ↔ etiquetas) que conserva la opción activa y el foco de teclado  
 **Objetivos de rendimiento**: interacciones fluidas con 500 empleados y 500 registros de asistencia; cálculo de nómina de 50 colaboradores en menos de 5 segundos  
 **Restricciones**: sin backend, sin autenticación real, sin librerías pesadas; datos simulados y persistencia local  
 **Escala/Alcance**: 14 entidades, 4 roles, 12 historias de usuario, aproximadamente 12 pantallas de dominio
@@ -46,7 +47,8 @@ specs/002-rrhh-planilla/
 ├── data-model.md
 ├── quickstart.md
 ├── contracts/
-│   └── hr-storage.md
+│   ├── hr-storage.md
+│   └── ui-shell.md
 ├── checklists/
 │   └── requirements.md
 ├── modelo-entidadrelacion.png
@@ -106,7 +108,8 @@ tests/
     ├── overtime.test.js
     ├── benefits.test.js
     ├── evaluations.test.js
-    └── hr-dashboard.test.js
+    ├── hr-dashboard.test.js
+    └── ui-navigation.test.js
 ```
 
 **Decisión de estructura**: el módulo base (`001`) conserva su especificación y contrato de almacenamiento sin modificaciones. Como el código fuente del módulo base no está incluido en este repositorio, la entrega del módulo `002` incorpora su propio `index.html`, shell, navegación, estilos y capa de arranque, sin alterar ni reconstruir la implementación de `001`. Las vistas de RRHH viven en `src/hr/`, las reglas de negocio están separadas de la persistencia y los datos semilla siguen la estructura de las 14 entidades oficiales para que la demo sea reconocible y las pruebas se construyan sobre datos realistas. Los tests de `001` se conservan intactos y la configuración de Vitest solo ejecuta la suite de `002`.
@@ -177,6 +180,30 @@ Datos simulados en JSON con la misma estructura de las 14 entidades:
 5. **Asistencia y Horas Extras:** registro diario de entrada/salida, cálculo de horas y validación de horas extras por la jefatura directa.
 6. **Beneficios y Desempeño:** catálogo de beneficios con estado y costo actualizable, inscripción con vigencia (activa/finalizada), baja y evaluaciones periódicas con calificación objetiva.
 
+## Interfaz de Navegación (Shell) — HU13
+
+El shell es el marco persistente que envuelve todas las pantallas internas y se renderiza en `src/hr/components/shell.js` (`renderShell`), con estilos en `src/styles.css` y orquestación de rutas en `src/app.js`.
+
+**Barra superior (`header.topbar`)**
+
+- A la izquierda: marca del producto (`RR`) y nombre del módulo.
+- A la derecha (`topbar-actions`), en este orden: información de sesión (nombre y rol), acceso a **Mi perfil** (avatar con iniciales + etiqueta) y botón de cerrar sesión.
+- El control de "Mi perfil" (`#profile-button`, `data-module="perfil"`) reutiliza la navegación existente, por lo que hereda la matriz RBAC y el manejo de acceso denegado sin lógica duplicada.
+
+**Menú lateral retráctil (`aside.sidebar`)**
+
+- Estado expandido: ancho de aproximadamente 246 px con icono + etiqueta; estado contraído: riel de aproximadamente 72 px que muestra solo iconos.
+- El control `#sidebar-toggle` conmuta el estado, actualiza `aria-expanded` y persiste la preferencia de interfaz en `localStorage` (clave `hr.ui.sidebar`, fuera de las 14 entidades).
+- Cada opción de navegación mantiene `aria-label`/`title` con su etiqueta para conservar el nombre accesible cuando el texto está oculto, y el módulo activo conserva `aria-current="page"` en ambos estados.
+- En pantallas estrechas el menú inicia contraído de forma automática, sin ocultar el acceso a "Mi perfil" de la barra superior.
+
+**Accesibilidad y consistencia**
+
+- El botón de alternancia, las opciones de navegación y el acceso a "Mi perfil" deben ser alcanzables por teclado y mostrar foco visible (patrón ya definido con `:focus-visible`).
+- El cambio de estado no recarga la pantalla ni pierde el módulo activo; la preferencia se restaura al iniciar sesión.
+
+Las reglas de contrato de la interfaz (selectores, atributos ARIA y persistencia) se documentan en [contracts/ui-shell.md](contracts/ui-shell.md).
+
 ## Datos Sensibles y Mitigación de Sesgos
 
 ### Privacidad (PII)
@@ -199,7 +226,7 @@ Datos simulados en JSON con la misma estructura de las 14 entidades:
 3. **Fase 2 — Permisos y asistencia (HU5–HU6, HU9):** solicitudes, aprobaciones, asistencia y horas extras.
 4. **Fase 3 — Nómina (HU7):** períodos, conceptos, liquidaciones y papeletas.
 5. **Fase 4 — Seguridad, beneficios y desempeño (HU8, HU10–HU11):** RBAC completo, beneficios y evaluaciones.
-6. **Fase 5 — Integración y pulido:** panel de RRHH, accesibilidad, rendimiento con 500 registros, pruebas completas y demo.
+6. **Fase 5 — Integración y pulido:** panel de RRHH, menú lateral retráctil con acceso a "Mi perfil" en la barra superior (HU13), accesibilidad, rendimiento con 500 registros, pruebas completas y demo.
 
 Cada fase termina con su prueba independiente y con las tareas de `tasks.md` marcadas como completadas.
 
@@ -225,3 +252,5 @@ No se introdujeron violaciones a la constitución. La simulación de autenticaci
 | RBAC simulado en cliente | No hay autenticación real en el alcance | SSO/OAuth: fuera del alcance del curso |
 | Cálculo de nómina en memoria | Los volúmenes de demo son pequeños | Motor de nómina en servidor: no aporta al objetivo de aprendizaje |
 | Datos semilla en `src/data/seed.js` | Permite una demo reproducible | Carga manual de datos: dificulta pruebas y presentación |
+| Menú lateral retráctil + "Mi perfil" en la barra superior | Gana espacio de contenido y reduce pasos al autoservicio; reutiliza la navegación y RBAC existentes | Barra lateral fija: desaprovecha espacio; menú de usuario desplegable: agrega complejidad y estados ocultos |
+| Persistir el estado del menú en `localStorage` (`hr.ui.sidebar`) | Conserva la preferencia del usuario sin tocar el modelo de 14 entidades | Estado solo en memoria: se pierde al recargar; entidad nueva: contamina el modelo oficial |

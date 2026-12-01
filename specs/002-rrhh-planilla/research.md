@@ -50,3 +50,22 @@ sueldo_liquido = total_haberes - total_deducciones
 - Los datos sensibles (salario, banco, salud) se filtran en la capa de presentación según el rol.
 - Las acciones sensibles (cambio de salario, banco, rol y reapertura de nómina) generan un registro de auditoría.
 - Las pruebas unitarias cubren reglas de negocio y las de integración cubren los flujos de cada HU.
+
+## Decisión: Menú lateral retráctil y acceso a "Mi perfil" en la barra superior (HU13)
+
+**Justificación**: El shell es transversal a todas las pantallas y ya se renderiza en `src/hr/components/shell.js`. Un menú lateral que se contrae a un riel de iconos libera espacio horizontal en pantallas pequeñas y deja más área para tablas y formularios, mientras que un acceso fijo a "Mi perfil" en la esquina superior derecha reduce pasos para las tareas de autoservicio (HU3). Reutilizar la navegación y la matriz RBAC existentes evita duplicar lógica de permisos y mantiene la consistencia de la experiencia.
+
+**Implementación prevista**:
+
+- El control `#sidebar-toggle` conmuta una clase en `.workspace` (por ejemplo `sidebar-collapsed`) y sincroniza `aria-expanded`.
+- El estado se persiste como preferencia de interfaz en `localStorage` bajo `hr.ui.sidebar`; **no** se agrega una entidad al modelo de 14 tablas.
+- Cada opción de navegación conserva `aria-label`/`title` y el módulo activo mantiene `aria-current="page"` en ambos estados.
+- El acceso a "Mi perfil" (`#profile-button`, `data-module="perfil"`) y el botón de cerrar sesión se ubican en `topbar-actions`; "Mi perfil" reutiliza `navigate('perfil')` y las mismas reglas de acceso.
+- En pantallas estrechas el menú inicia contraído automáticamente sin ocultar el acceso a "Mi perfil".
+
+**Alternativas consideradas**:
+
+- **Menú lateral fijo sin alternancia**: simple, pero desperdicia espacio en pantallas pequeñas y no cumple el requisito de "retráctil".
+- **Menú colapsable solo por CSS responsivo**: no permite que el usuario decida el estado ni recordar su preferencia.
+- **Menú desplegable de usuario con "Mi perfil" dentro**: agrega un estado oculto y más pasos; el requisito pide el acceso visible en la esquina superior derecha.
+- **Persistir el estado como entidad del modelo**: contamina las 14 entidades oficiales; una preferencia de interfaz no es un dato de negocio.

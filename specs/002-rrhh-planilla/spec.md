@@ -91,7 +91,7 @@ Como administrador de RRHH, quiero registrar un nuevo colaborador y generar su c
 
 ### Historia de Usuario 5 - Aprobación de solicitudes de vacaciones y permisos (Prioridad: P1)
 
-Como jefatura o supervisor, quiero revisar y aprobar o rechazar las solicitudes de vacaciones y permisos de mi equipo, con control de saldo de días y dotación mínima, para asegurar la continuidad operacional del área.
+Como jefatura o supervisor, quiero revisar y aprobar o rechazar las solicitudes de vacaciones y permisos de mi equipo, con control de saldo de días y dotación mínima, para asegurar la continuidad operacional del áreanpm.
 
 **Por qué esta prioridad**: Gestionar las ausencias de manera oportuna evita cuellos de botella en la operación diaria y mantiene una planificación transparente y justa del personal a cargo. El saldo de días y la dotación mínima son las reglas que evitan otorgar ausencias inexistentes o dejar al área sin personal suficiente.
 
@@ -240,6 +240,26 @@ Como administrador de RRHH, quiero consultar el registro de acciones sensibles p
 
 ---
 
+### Historia de Usuario 13 - Navegación con menú lateral retráctil y acceso directo a Mi Perfil (Prioridad: P2)
+
+Como usuario autenticado del módulo de RRHH, quiero navegar entre los módulos con un menú lateral que pueda contraerse y expandirse, y acceder a "Mi perfil" desde la esquina superior derecha, para aprovechar mejor el espacio de trabajo y llegar a mis datos desde cualquier pantalla sin buscar la sección en el menú.
+
+**Por qué esta prioridad**: El marco de navegación es transversal a todas las pantallas. Un menú retráctil mejora la legibilidad en equipos pequeños y deja más espacio al contenido transaccional, mientras que el acceso fijo a "Mi perfil" en la barra superior reduce pasos para las tareas de autoservicio (HU3). Es una mejora de interfaz necesaria para completar la consistencia de uso, pero no bloquea los flujos de negocio del MVP.
+
+**Prueba Independiente**: Un usuario puede contraer el menú lateral hasta un riel de iconos, comprobar que la navegación sigue funcionando y que el estado se mantiene al cambiar de módulo, y usar el botón "Mi perfil" de la esquina superior derecha para abrir su ficha desde cualquier pantalla interna.
+
+**Escenarios de Aceptación**:
+
+1. **Dado** un usuario autenticado en el espacio de trabajo, **cuando** pulsa el control de contraer del menú lateral, **entonces** el menú pasa a un riel de iconos, el área de contenido se amplía y cada opción conserva su nombre accesible (aria-label o tooltip).
+2. **Dado** el menú lateral contraído, **cuando** el usuario vuelve a pulsar el control, **entonces** el menú se expande con sus etiquetas visibles y el estado se conserva durante la sesión y entre cambios de módulo.
+3. **Dado** el menú lateral contraído, **cuando** el usuario selecciona un módulo por su icono, **entonces** el sistema navega a esa pantalla y resalta la opción activa.
+4. **Dado** cualquier pantalla interna, **cuando** se muestra la barra superior, **entonces** el acceso a "Mi perfil" aparece en la esquina superior derecha junto a la información de sesión y la acción de cerrar sesión.
+5. **Dado** un usuario con ficha de colaborador, **cuando** pulsa "Mi perfil" en la barra superior, **entonces** se abre su vista de perfil y se aplican las mismas validaciones y permisos que por navegación lateral.
+6. **Dado** un usuario sin ficha de colaborador asociada, **cuando** abre "Mi perfil" desde la barra superior, **entonces** el sistema muestra un mensaje claro y no expone datos de terceros.
+7. **Dado** una pantalla estrecha, **cuando** el menú lateral se contrae automáticamente, **entonces** el acceso a "Mi perfil" sigue visible en la barra superior y la navegación por teclado se mantiene.
+
+---
+
 ### Casos Límite
 
 - ¿Qué ocurre cuando se intenta crear un departamento con un código ya existente?
@@ -266,6 +286,8 @@ Como administrador de RRHH, quiero consultar el registro de acciones sensibles p
 - ¿Qué ocurre cuando se actualiza el costo de un beneficio con inscripciones activas?
 - ¿Qué ocurre cuando se evaluúa a un colaborador que no es subordinado directo?
 - ¿Qué ocurre cuando los datos de localStorage están corruptos o incompletos?
+- ¿Qué ocurre cuando el menú lateral está contraído y el usuario navega entre módulos?
+- ¿Qué ocurre cuando un usuario abre "Mi perfil" desde la barra superior y no tiene ficha de colaborador?
 
 ## Requisitos *(obligatorio)*
 
@@ -347,6 +369,13 @@ Como administrador de RRHH, quiero consultar el registro de acciones sensibles p
 - **FR-057**: El sistema DEBE ofrecer una pantalla de administración de usuarios demo y asignación de roles solo para el administrador de RRHH, registrando cada cambio en auditoría.
 - **FR-058**: El sistema DEBE permitir a los roles autorizados consultar la auditoría de acciones sensibles y denegar el acceso al resto de los roles.
 
+#### Interfaz de navegación (shell)
+
+- **FR-059**: El sistema DEBE ofrecer un menú lateral de navegación que pueda contraerse a un riel de iconos y expandirse nuevamente a etiquetas, conservando el nombre accesible de cada módulo en ambos estados.
+- **FR-060**: El sistema DEBE recordar el estado contraído/expandido del menú lateral durante la sesión y mantener la navegación, el foco de teclado y el resaltado del módulo activo en ambos estados.
+- **FR-061**: El sistema DEBE mostrar un acceso a "Mi perfil" en la esquina superior derecha de la barra superior, visible en todas las pantallas internas para todo usuario autenticado con ficha de colaborador.
+- **FR-062**: El sistema DEBE aplicar a "Mi perfil" las mismas reglas de acceso y validación que a la navegación lateral, y mostrar un mensaje claro cuando el usuario no tiene ficha de colaborador asociada.
+
 ### Entidades Clave *(incluir si la funcionalidad implica datos)*
 
 - **DEPARTAMENTOS**: área organizacional con nombre, empresa, jefe y dotación mínima; agrupa empleados.
@@ -380,6 +409,7 @@ Las relaciones, claves primarias y foráneas se detallan en `data-model.md` y en
 - **SC-008**: Una aprobación de permiso actualiza el estado y el saldo del empleado en menos de 2 segundos.
 - **SC-009**: Los indicadores del panel coinciden con los datos almacenados en el 100% de las verificaciones.
 - **SC-010**: La documentación de `spec.md`, `plan.md`, `data-model.md` y `tasks.md` no contiene referencias rotas ni historias sin tareas asociadas.
+- **SC-011**: El menú lateral puede contraerse y expandirse sin perder la navegación ni el módulo activo, y "Mi perfil" está disponible a un clic desde cualquier pantalla interna.
 
 ## Suposiciones
 
@@ -392,6 +422,7 @@ Las relaciones, claves primarias y foráneas se detallan en `data-model.md` y en
 - Las horas extras se calculan a partir de las horas trabajadas registradas y aprobadas por la jefatura.
 - La nómina del MVP es una simulación: no incluye integración contable real ni pago efectivo.
 - Los documentos de contrato se generan como texto editable en el navegador, sin firma electrónica.
-- La interfaz reutiliza el marco y los componentes del módulo base (`001`) sin modificarlos.
+- La interfaz reutiliza el marco y los componentes del módulo base (`001`) sin modificarlos; el menú lateral retráctil y el acceso a "Mi perfil" en la barra superior se implementan como una extensión del shell de este módulo.
+- El acceso a "Mi perfil" desde la barra superior está disponible para usuarios con ficha de colaborador; el estado contraído/expandido del menú se guarda como preferencia de interfaz en `localStorage` y no forma parte de las 14 entidades del modelo.
 - Los datos de demo se pueden restablecer desde la aplicación para repetir la presentación.
 - El navegador objetivo es una versión moderna de Chrome, Edge o Firefox.

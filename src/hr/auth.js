@@ -44,11 +44,12 @@ const ACCESS = {
     'nomina',
     'beneficios',
     'evaluaciones',
+    'perfil',
     'usuarios',
     'auditoria'
   ],
-  [ROLES.NOMINA]: ['dashboard', 'empleados', 'asistencia', 'nomina', 'beneficios', 'evaluaciones'],
-  [ROLES.JEFATURA]: ['dashboard', 'empleados', 'permisos', 'asistencia', 'evaluaciones'],
+  [ROLES.NOMINA]: ['dashboard', 'empleados', 'asistencia', 'nomina', 'beneficios', 'evaluaciones', 'perfil'],
+  [ROLES.JEFATURA]: ['dashboard', 'empleados', 'permisos', 'asistencia', 'evaluaciones', 'perfil'],
   [ROLES.EMPLEADO]: ['dashboard', 'perfil', 'permisos', 'papeletas', 'beneficios', 'evaluaciones']
 };
 

@@ -17,11 +17,13 @@ export default defineConfig({
       'tests/integration/attendance.test.js',
       'tests/integration/payroll.test.js',
       'tests/integration/rbac.test.js',
+      'tests/integration/ui-navigation.test.js',
       'tests/integration/overtime.test.js',
       'tests/integration/benefits.test.js',
       'tests/integration/evaluations.test.js',
       'tests/integration/hr-dashboard.test.js',
-      'tests/integration/performance.test.js'
+      'tests/integration/performance.test.js',
+      'tests/integration/edge-cases.test.js'
     ],
     fileParallelism: false,
     environment: 'jsdom'

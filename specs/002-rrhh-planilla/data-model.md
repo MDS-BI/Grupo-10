@@ -317,6 +317,9 @@ Las 14 entidades se integran con el resto del ERP mediante 3 familias de enlaces
 | HU10 — Beneficios | `BENEFICIOS`, `BENEFICIOS_EMPLEADO`, `EMPLEADOS` | Catálogo e inscripción de beneficios. |
 | HU11 — Evaluaciones | `EVALUACIONES_DESEMPENO`, `EMPLEADOS` | Evaluación periódica de subordinados directos. |
 | HU12 — Auditoría | tabla de auditoría, `USUARIOS` | Consulta de acciones sensibles y cambios de rol. |
+| HU13 — Navegación (shell) | Sin entidad de negocio; preferencia de interfaz `hr.ui.sidebar` en `localStorage` | Menú lateral retráctil y acceso a "Mi perfil" en la barra superior. |
+
+> **Nota de alcance**: HU13 es una mejora de interfaz. No agrega ni modifica entidades del modelo; solo persiste el estado contraído/expandido del menú como preferencia local (`hr.ui.sidebar`), separada de las 14 tablas oficiales y de las tablas de apoyo.
 
 ---
 

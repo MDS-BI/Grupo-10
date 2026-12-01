@@ -7,6 +7,7 @@ import {
 } from './hr/auth.js';
 import { ensureSeed, resetSeed } from './hr/storage.js';
 import { escapeHtml } from './hr/utils.js';
+import { applySidebarState, isSidebarCollapsed, toggleSidebar } from './hr/ui-state.js';
 import {
   renderAccessDenied,
   renderLogin,
@@ -107,6 +108,14 @@ function renderLoginScreen() {
   fillLoginUsers();
 }
 
+function applyWorkspaceState() {
+  const workspace = state.root?.querySelector('.workspace');
+  if (!workspace) return;
+  const width = Number(globalThis.innerWidth);
+  const narrow = Number.isFinite(width) && width > 0 && width <= 860;
+  applySidebarState(workspace, isSidebarCollapsed(narrow));
+}
+
 function renderRoute() {
   if (!state.user) {
     renderLoginScreen();
@@ -115,9 +124,11 @@ function renderRoute() {
   const route = state.route;
   if (!VIEWS[route] || !canAccessModule(route, state.user)) {
     state.root.innerHTML = renderShell(state.user, 'dashboard', renderAccessDenied(state.user));
+    applyWorkspaceState();
     return;
   }
   state.root.innerHTML = renderShell(state.user, route, '<div id="view-root"></div>');
+  applyWorkspaceState();
   const viewRoot = state.root.querySelector('#view-root');
   const view = VIEWS[route];
   view.render(viewRoot, {
@@ -182,6 +193,10 @@ function bindEvents() {
     const loginButton = event.target.closest('[data-login]');
     if (loginButton) {
       handleLogin(loginButton.dataset.login);
+      return;
+    }
+    if (event.target.closest('#sidebar-toggle')) {
+      toggleSidebar(state.root.querySelector('.workspace'));
       return;
     }
     if (event.target.closest('#logout-button')) {
